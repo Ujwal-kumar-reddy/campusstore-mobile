@@ -1,23 +1,37 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { categories } from '@/data/categories';
+import { products, type Product } from '@/data/products';
+import ProductCard from '@/components/ProductCard';
+
+function handleAdd(product: Product) {
+  const message = `Cart functionality for ${product.name} is coming soon.`;
+  if (Platform.OS === 'web') {
+    window.alert(message);
+  } else {
+    Alert.alert('Coming soon', message);
+  }
+}
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const category = categories.find(item => item.id === id);
+  const categoryProducts = products.filter(product => product.categoryId === id);
 
   return (
     <SafeAreaView style={styles.screen} edges={['left', 'right', 'bottom']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
-      <View style={styles.content}>
+      <ScrollView contentContainerStyle={styles.content}>
         <Text accessibilityRole="header" style={styles.title}>
           {category?.name ?? 'Category not found'}
         </Text>
-        <Text style={styles.description}>
-          {category ? 'Products coming next.' : 'Return to Home to choose a campus category.'}
-        </Text>
-      </View>
+        {category ? categoryProducts.map(product => (
+          <ProductCard key={product.id} product={product} onAdd={handleAdd} />
+        )) : (
+          <Text style={styles.description}>Return to Home to choose a campus category.</Text>
+        )}
+      </ScrollView>
     </SafeAreaView>
   );
 }

@@ -1,6 +1,6 @@
 # CampusStore — Assignment 3
 
-Home now lets students preview a search and tap one of four campus categories. The forest-green and cream foundation is recorded at `assignment-1`.
+Home now lets students preview a search and tap one of four campus categories. Each category opens a local product catalogue. The forest-green and cream foundation is recorded at `assignment-1`.
 
 ## How the interactive Home works
 
@@ -77,3 +77,22 @@ Home and Explore live under the (tabs) route group. Tapping a category pushes a 
 TypeScript compilation, web export and the Git whitespace check passed. Local HTTP checks verified both tab links on Home and Explore, the four named category pages, and the invalid ID 999. Each category page's server-rendered Back link returned Home. Five stack reducer tests checked that PUSH followed by GO_BACK restored the original tab route.
 
 For the demo, type a padded search term, open each card and compare the title with its label. Use Back and confirm the Home query is retained, then try Clear and Explore. Open /category/999 directly and use its header Back button. Check mobile safe areas and reload Home and a detail page with the Chrome console open to check hydration. Browser interactions and native device layout still require manual verification.
+
+## Assignment 4 — Products and reusable cards
+
+The local catalogue in `src/data/products.ts` contains two products each for Reading Room, Lecture Notebooks, Canteen Coffee and Campus Backpacks. Each Product has a string ID, categoryId, name, quantity and image URL, plus a numeric rupee price. Quantity describes the pack size or serving.
+
+The category route filters products by categoryId and maps each match to a ProductCard inside a ScrollView. Each card uses the product ID as its key. ProductCard receives a product and an onAdd callback. Tapping ADD passes that product to the screen, which shows its name in a cart-coming-soon alert. Book covers and product photos load from remote URLs.
+
+The root Stack uses anchor set to (tabs), the supported setting in Expo Router 58.0.33 for returning to the tabs from a direct category link.
+
+### Manual demo
+
+1. Run npx expo start and open the app on a phone, or press w for web. Type a padded search term and open a category.
+2. Scroll the two product cards. Check the photos, names, pack sizes and rupee prices. Tap each ADD and check the name in the dialog. Repeat for the other categories.
+3. Use Back, confirm the search preview is retained, tap Clear and switch to Explore. Open /category/999 directly and use its Back control.
+4. Check the cards at a narrow width and with larger text. On web, reload a category with the console open to check hydration.
+
+### Verification results
+
+TypeScript compilation, Expo web export and the Git whitespace check passed. A terminal component check verified eight unique product IDs, all category references, the exact filtered contents of each screen, and all eight ADD callbacks with mocked native and web alerts. Local HTTP tests verified four direct category routes, the invalid route, Explore, and all five rendered header Back links returning Home. Visual layout, remote images, actual dialogs, native gestures and browser hydration require the manual demo above.
