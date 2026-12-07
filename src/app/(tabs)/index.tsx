@@ -1,20 +1,17 @@
 import { useState } from 'react';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import CategoryCard from '@/components/CategoryCard';
 import { categories, type Category } from '@/data/categories';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const preview = searchQuery.trim();
 
   function selectCategory(category: Category) {
-    const message = 'You selected ' + category.name + '.';
-    if (Platform.OS === 'web') {
-      window.alert(message);
-    } else {
-      Alert.alert('Shop by Category', message);
-    }
+    router.push({ pathname: '/category/[id]', params: { id: category.id } });
   }
 
   return (

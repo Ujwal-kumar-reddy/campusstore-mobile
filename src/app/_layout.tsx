@@ -1,15 +1,18 @@
 import '@/global.css';
 
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 
-import AppTabs from '@/components/app-tabs';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export default function TabLayout() {
+export const unstable_settings = { initialRouteName: '(tabs)' };
+
+export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AppTabs />
+      <Stack screenOptions={{ headerStyle: { backgroundColor: '#183D32' }, headerTintColor: '#FFF9EC' }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Home' }} />
+      </Stack>
     </ThemeProvider>
   );
 }
