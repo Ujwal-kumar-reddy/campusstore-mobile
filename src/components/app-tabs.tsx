@@ -1,17 +1,17 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
-
-import { Colors } from '@/constants/theme';
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      backgroundColor="#F5F1E7"
+      tintColor="#183D32"
+      iconColor={{ default: '#858A82', selected: '#183D32' }}
+      labelStyle={{
+        default: { color: '#858A82', fontSize: 11 },
+        selected: { color: '#183D32', fontSize: 11, fontWeight: '600' },
+      }}
+      disableIndicator
+      disableTransparentOnScrollEdge>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

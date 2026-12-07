@@ -1,56 +1,59 @@
-# Welcome to your Expo app 👋
+# CampusStore — Assignment 1
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+CampusStore is a static home screen for college students. It introduces the store, shows the Electronic City campus location, provides an uncontrolled search field, and introduces the category section. The design uses forest green, warm cream and charcoal.
 
-## Get started
+This milestone uses only the Assignment 1 foundation: React Native `View`, `Text`, `SafeAreaView`, `ScrollView`, `TextInput`, `StyleSheet` and Flexbox. The search field is intentionally not connected to state. The category section is an introduction only; it has no cards or product data.
 
-1. Install dependencies
+## Run the app
+
+1. Install Node.js and open this project folder in a terminal.
+2. Install the project dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+3. Start Expo:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. Open the app using a connected Expo Go device or an emulator. To preview it in a browser, press `w` in the Expo terminal, or run `npx expo start --web`.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+The Home and Explore tabs remain available. Explore is a simple CampusStore placeholder screen.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Check the code
 
-## Get a fresh project
-
-When you're ready, run:
+Run the TypeScript check:
 
 ```bash
-npm run reset-project
+npx tsc --noEmit
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Run the configured Expo lint command:
 
-### Other setup steps
+```bash
+npm run lint
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Main files
 
-## Learn more
+- `src/app/index.tsx` — CampusStore Home screen and its styles.
+- `src/app/explore.tsx` — simple Explore screen, keeping the existing tab route.
+- `src/app/_layout.tsx` — existing Expo Router tab layout, without the Expo starter splash overlay.
+- `src/components/app-tabs.tsx` and `src/components/app-tabs.web.tsx` — Home and Explore tab navigation.
+- `app.json` — app display name and warm cream native splash background.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Concepts to explain
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- React Native text belongs inside `Text` components.
+- `SafeAreaView` keeps screen content clear of device system areas.
+- `ScrollView` allows the home content to scroll on a short screen.
+- `TextInput` displays a placeholder and accepts text; it is uncontrolled in this assignment.
+- `StyleSheet.create` organizes styles. Flexbox uses `flexDirection: 'row'` for horizontal rows and the default column direction for vertical layout.
+## Assignment 1 verification
 
-## Join the community
+TypeScript compilation (`tsc --noEmit`), the Expo web export, and the Git whitespace check passed. The export ran in a temporary directory outside the repository. The owner previously verified the header and hydration fixes in Chrome. A phone or emulator interaction test is still pending.
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+For the mobile demo, open Home, show the campus name and location, type in the search field, scroll to Shop by Category, then switch to Explore and back. Capture Home with the keyboard closed so the header, search, section introduction and bottom tabs are visible.

@@ -1,98 +1,231 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
+      <View className="campus-store-screen-safe-area" style={styles.safeAreaContent}>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}>
+          <View style={styles.screen}>
+            <View style={styles.header}>
+              <View style={styles.topRow}>
+                <View style={styles.brandRow}>
+                  <View style={styles.brandMark}>
+                    <Text style={styles.brandMarkText}>C</Text>
+                  </View>
+                  <View style={styles.brandText}>
+                    <Text style={styles.brandName}>CampusStore</Text>
+                    <Text style={styles.brandCaption}>CAMPUS ESSENTIALS</Text>
+                  </View>
+                </View>
+                <Text style={styles.studentLabel}>FOR STUDENTS</Text>
+              </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+              <Text style={styles.tagline}>Ready for your next class</Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+              <View style={styles.locationRow}>
+                <Text style={styles.locationMarker}>⌖</Text>
+                <Text style={styles.locationText}>Electronic City, Bengaluru</Text>
+              </View>
+            </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+            <View style={styles.mainContent}>
+              <View style={styles.searchSection}>
+                <Text style={styles.searchLabel}>FIND YOUR CAMPUS ESSENTIALS</Text>
+                <View style={styles.searchBox}>
+                  <Text style={styles.searchIcon}>⌕</Text>
+                  <TextInput
+                    style={styles.searchInput}
+                    placeholder="Search books, notes or snacks..."
+                    placeholderTextColor="#77796F"
+                    accessibilityLabel="Search campus essentials"
+                    returnKeyType="search"
+                  />
+                </View>
+              </View>
+
+              <View style={styles.categorySection}>
+                <Text style={styles.sectionEyebrow}>YOUR EVERYDAY CAMPUS SHOP</Text>
+                <Text style={styles.sectionTitle}>Shop by Category</Text>
+                <Text style={styles.sectionDescription}>
+                  Find the little things that make long lectures, quick breaks and study sessions easier.
+                </Text>
+                <View style={styles.sectionRule} />
+                <Text style={styles.sectionNote}>Browse essentials for life between classes.</Text>
+              </View>
+            </View>
+          </View>
+        </ScrollView>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    backgroundColor: '#F5F1E7',
   },
-  heroSection: {
+  safeAreaContent: {
+    flex: 1,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    paddingBottom: 112,
+  },
+  screen: {
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+    flex: 1,
+  },
+  header: {
+    backgroundColor: '#183D32',
+    paddingHorizontal: 24,
+    paddingTop: 22,
+    paddingBottom: 28,
+  },
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexShrink: 1,
+    gap: 11,
+  },
+  brandMark: {
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: '#B7C5A8',
+  },
+  brandMarkText: {
+    color: '#F5F1E7',
+    fontSize: 19,
+    fontWeight: '700',
+  },
+  brandText: {
+    flexShrink: 1,
+  },
+  brandName: {
+    color: '#F5F1E7',
+    fontSize: 18,
+    fontWeight: '700',
+    letterSpacing: 0.2,
+  },
+  brandCaption: {
+    color: '#C5D0C1',
+    fontSize: 9,
+    fontWeight: '600',
+    letterSpacing: 1.5,
+    marginTop: 3,
+  },
+  studentLabel: {
+    color: '#E5D8B8',
+    fontSize: 9,
+    fontWeight: '700',
+    letterSpacing: 1.1,
+  },
+  tagline: {
+    color: '#FFF9EC',
+    fontSize: 30,
+    fontWeight: '700',
+    lineHeight: 37,
+    marginTop: 29,
+    maxWidth: 360,
+  },
+  locationRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 19,
+    gap: 8,
+  },
+  locationMarker: {
+    color: '#E5D8B8',
+    fontSize: 19,
+  },
+  locationText: {
+    color: '#E1E5D8',
+    fontSize: 13,
+    letterSpacing: 0.2,
+  },
+  mainContent: {
+    paddingHorizontal: 22,
+  },
+  searchSection: {
+    paddingTop: 26,
+  },
+  searchLabel: {
+    color: '#62675B',
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 1.15,
+    marginBottom: 10,
+  },
+  searchBox: {
+    minHeight: 54,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderWidth: 1,
+    borderColor: '#D6D2C5',
+    backgroundColor: '#FFFCF5',
+    paddingHorizontal: 14,
+  },
+  searchIcon: {
+    color: '#466253',
+    fontSize: 25,
+  },
+  searchInput: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    minWidth: 0,
+    color: '#272B27',
+    fontSize: 14,
+    paddingVertical: 12,
   },
-  title: {
-    textAlign: 'center',
+  categorySection: {
+    paddingTop: 36,
   },
-  code: {
-    textTransform: 'uppercase',
+  sectionEyebrow: {
+    color: '#667563',
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 1.3,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  sectionTitle: {
+    color: '#252B27',
+    fontSize: 25,
+    fontWeight: '700',
+    marginTop: 8,
+  },
+  sectionDescription: {
+    color: '#5F625B',
+    fontSize: 15,
+    lineHeight: 23,
+    marginTop: 10,
+    maxWidth: 440,
+  },
+  sectionRule: {
+    height: 1,
+    backgroundColor: '#D8D2C3',
+    marginTop: 24,
+  },
+  sectionNote: {
+    color: '#77796F',
+    fontSize: 12,
+    letterSpacing: 0.2,
+    marginTop: 14,
   },
 });
