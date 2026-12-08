@@ -28,14 +28,14 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: '#FFFCF5', borderColor: '#D6D2C5', borderWidth: 1, flexDirection: 'row' },
-  image: { width: '32%', backgroundColor: '#E9E6DC', minHeight: 130 },
+  card: { width: '48%', backgroundColor: '#FFFCF5', borderColor: '#D6D2C5', borderWidth: 1 },
+  image: { width: '100%', aspectRatio: 1, backgroundColor: '#E9E6DC' },
   details: { flex: 1, minWidth: 0, padding: 12, gap: 6 },
   name: { fontSize: 17, fontWeight: '600', color: '#183D32' },
   quantity: { color: '#55594F', fontSize: 14 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
+  actions: { marginTop: 'auto', paddingTop: 6, gap: 8 },
   price: { fontSize: 16, fontWeight: '600', color: '#252B27' },
-  button: { backgroundColor: '#183D32', minHeight: 44, justifyContent: 'center', paddingHorizontal: 14 },
+  button: { backgroundColor: '#183D32', minHeight: 44, justifyContent: 'center', alignItems: 'center' },
   buttonText: { color: '#FFF9EC', fontWeight: '700' },
   pressed: { opacity: 0.75 },
 });
